@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Shalini 🎂❤️</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@600&display=swap');
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      overflow: hidden;
+    }
+    h1{
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* SECTION 1 (Birthday) */
+    .section {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .pink-bg {
+      background: linear-gradient(135deg, #ffb6c1, #ff69b4, #ffe4e1);
+      background-size: 400% 400%;
+      animation: bg 10s infinite alternate ease-in-out;
+    }
+
+    @keyframes bg {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    h1 {
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      font-size: 3rem;
+      color: black;
+      text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+      animation: pop 1.5s ease-in-out infinite alternate;
+      text-align: center;
+      z-index: 10;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.05); }
+    }
+
+    button {
+      background: white;
+      color: #ff69b4;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 25px;
+      font-size: 1rem;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 20px;
+      z-index: 10;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: #ffe4ec;
+    }
+
+    /* Photos */
+    .photo-row {
+      position: absolute;
+      width: 100%;
+      display: flex;
+      justify-content: space-evenly;
+      z-index: 1;
+    }
+
+    .top-row {
+      top: 30px;
+      animation: fadeInTop 1.5s ease forwards;
+    }
+
+    .bottom-row {
+      bottom: 30px;
+      animation: fadeInBottom 1.5s ease forwards;
+      animation-delay: 2s;
+    }
+
+    .photo-row img {
+      width: 100px;
+      height: 100px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+      opacity: 0;
+      transform: scale(0.7);
+      animation: fadeInPhoto 1s forwards;
+    }
+
+    @keyframes fadeInPhoto {
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes fadeInTop {
+      from { transform: translateY(-30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeInBottom {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .confetti {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 5;
+    }
+
+    .confetti span {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #fff;
+      opacity: 0.8;
+      animation: fall 3s linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* SECTION 2 (Blue Surprise) */
+    .blue-bg {
+      background: linear-gradient(135deg, #a7d8ff, #c2e9fb, #d4f1f9);
+      opacity: 0;
+      transform: scale(0.98);
+      visibility: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding-top: 60px;
+    }
+
+    .blue-bg.active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+      transition: all 1.2s ease;
+    }
+
+    /* Cute message box */
+    .msg-box {
+      background: white;
+      color: #3a7bd5;
+      padding: 15px 25px;
+      border-radius: 20px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      box-shadow: 0 0 20px rgba(58, 123, 213, 0.3);
+      animation: bounceIn 1.5s ease forwards;
+      font-family: 'Poppins', sans-serif;
+    }
+    .btn-group {
+      margin-top: 40px;
+      display: flex;
+      gap: 20px;
+      animation: fadeIn 1.8s ease forwards;
+      opacity: 5;
+      animation-delay: 0.3s;
+    }
+
+
+    @keyframes bounceIn {
+      0% { opacity: 0; transform: translateY(-30px) scale(0.9); }
+      50% { opacity: 1; transform: translateY(10px) scale(1.05); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    /* Section 3: Background slideshow + note */
+#section3 {
+  background:black;
+  color: white;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+    z-index: 1;
+}
+
+.bg-slideshow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.bg-slideshow img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(3px);
+    opacity: 0;
+    transition: opacity 1.5s ease-in-out;
+}
+
+.bg-slideshow img.active {
+    opacity: 1;
+}
+
+
+.note-box {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 30px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
+  margin: 0 auto;
+  animation: fadeInNote 2s ease forwards;
+}
+
+.note-box h2 {
+  font-family: 'Pacifico', cursive;
+  color: #ffcad4;
+  margin-bottom: 15px;
+}
+
+.note-box p {
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  line-height: 1.6;
+  font-size: 1.1rem;
+}
+
+.note-box button {
+  background: #fff;
+  color: #ff4081;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+  margin-top: 25px;
+}
+
+.note-box button:hover {
+  transform: scale(1.05);
+}
+.typing-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 1; /* IMPORTANT */
+  overflow: hidden;
+  opacity: 0.25;
+  filter: blur(2px);
+  pointer-events: none;
+  font-family: Poppins, sans-serif;
+}
+
+.typing-bg span {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  font-size: 4rem;
+  font-weight: 900;
+  color: white;
+  white-space: nowrap;
+  opacity: 1;
+}
+
+.content {
+  position: relative;
+  z-index: 5;
+}
+
+#specialSlideshow {
+  width: 100vw;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background: black;
+  overflow: hidden;
+}
+
+#specialSlideshow .slide {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  opacity: 0;
+  transition: opacity 1.3s ease-in-out;
+}
+
+#specialSlideshow .active {
+  opacity: 1;
+}
+#theEndPage {
+  display: none !important;
+  visibility: hidden;
+  opacity: 0;
+}
+
+
+
+  </style>
+</head>
+<body>
+  <!-- Section 1: Birthday -->
+  <div class="typing-bg"></div>
+
+  <div class="section pink-bg" id="section1">
+    <div class="confetti" id="confetti"></div>
+
+    <div class="photo-row top-row">
+      <img src="pic1.jpeg" style="animation-delay: 0.5s;">
+      <img src="pic2.jpeg" style="animation-delay: 1s;">
+      <img src="pic3.jpeg" style="animation-delay: 1.5s;">
+      <img src="pic4.jpeg" style="animation-delay: 2.5s;">
+      <img src="pic5.jpeg" style="animation-delay: 3s;">
+      <img src="pic6.jpeg" style="animation-delay: 3.5s;">
+    </div>
+
+    <h1>HAAAPPPPPYYY <br>BIIIRRTTHHHDDAAAYYY <br>❤️🤗❤️SHALINIII!!!!!❤️🤗❤️</h1>
+
+    <div class="photo-row bottom-row">
+      <img src="pic7.jpeg" style="animation-delay: 4s;">
+      <img src="pic8.jpeg" style="animation-delay: 4.5s;">
+      <img src="pic9.jpeg" style="animation-delay: 5s;">
+      <img src="pic10.jpeg" style="animation-delay: 5.5s;">
+      <img src="pic11.jpeg" style="animation-delay: 6s;">
+      <img src="pic12.jpeg" style="animation-delay: 6.5s;">
+    </div>
+
+    <button id="continueBtn">Continue Surprise 🎁</button>
+    
+
+    <audio id="music" loop >
+      <source src="audio.mpeg" type="audio/mpeg">
+    </audio>
+  </div>
+
+  <!-- Section 2: Light Blue (with message box) -->
+  <div class="section blue-bg" id="section2">
+    <div class="msg-box"><center>💬 Hn to abhi tak kaisa laga?? MOHTARMAA..😋</center></div>
+    <div class="btn-group">
+      <button class="reaction-btn bad">😑 Bad</button>
+      <button class="reaction-btn bakwaas">😒 Bakwaas</button>
+      <button class="reaction-btn waahiyat">🤯 Waahiyat</button>
+    </div>
+    <div id="page3" style="display:none; background:blue; height:100vh; padding:20px; color:white;">
+    <h1 style="text-align:center;">Special Birthday Messages 🎉</h1>
+    <!-- Messages yahaan dikhne chahiye -->
+    <div id="messageBox" style="font-size:24px; margin-top:40px;"></div>
+</div>
+<div id="msgBox" style="
+    color: rgb(170, 12, 38);
+    font-size: 28px;
+    text-align: center;
+    margin-top: 40px;
+    font-weight: 600;">
+</div>
+
+
+  </div>
+    <!-- Section 3: Final Surprise -->
+  <div class="section" id="section3" style="display:none;">
+    <div class="bg-slideshow">
+      <img src="grp pic 1 (2).jpeg" alt="">
+      <img src="grp pic2.jpeg" alt="">
+      <img src="grp pic3.jpeg" alt="">
+      <img src="grp pic4.jpeg" alt="">
+      <img src="grp pic5.jpeg" alt="">
+      <img src="grp pic6.jpeg" alt="">
+      <img src="grp pic7.jpeg" alt="">
+      <img src="grp pic8.jpeg" alt="">
+      <img src="grp pic9.jpeg" alt="">
+      <img src="grp pic10.jpeg" alt="">
+      <img src="grp pic11.jpeg" alt="">
+      <img src="grp pic12.jpeg" alt="">
+      <img src="grp pic13.jpeg" alt="">
+    </div>
+
+    <div class="note-box">
+      <h2>💌 From The Funtastic Six 💫</h2>
+      <p>
+        Shalini, you’ve always been the laughter that fills our hearts and the glue that holds our chaos together 💖  
+        From your crazy plans to executing them like duffers — every single memory with you is pure magic ✨  
+        You bring sunshine, warmth, and a sparkle no one can ever replace.  
+        On this special day, we just want to say — you are loved more than you’ll ever know 💕  
+        Here’s to more fun, more laughter, and our forever friendship —  
+        <b>The Funtastic Six 💫</b>
+        <br>{{{or hn lastly hm sbhi funtastic six members ki trf se aapko bhut saari blessings ki aap jld hi bhut achi doctor bnjaye.....✨✨💕💕}}}
+        <button id="openFinal">click this one...</button>
+
+      </p>
+      
+      
+
+
+     
+
+    </div>
+
+    <audio id="jeenaJeena">
+      <source src="song(main agar).mp3" type="audio/mpeg">
+    </audio>
+    
+  </div>
+  <div id="specialSlideshow" style="display:none;">
+
+  <!-- 1 -->
+  <video class="slide" src="last.mp4"></video>
+  <img class="slide" src="grp pic2.jpeg">
+
+  
+
+
+
+<!-- END BUTTON -->
+    <button id="endBtn"
+        style="
+            position:absolute;
+            bottom:20px;
+            right:20px;
+            padding:8px 15px;
+            font-size:16px;
+            background:#ffffffaa;
+            border:none;
+            border-radius:6px;
+            cursor:pointer;
+        ">
+        END
+    </button>
+
+
+</div>
+<div id="end" style="display:none;">
+
+<div id="nextMessageBox" 
+     style="display:none; position:fixed; bottom:20px; width:100%; text-align:center; z-index:999;">
+    <button id="goNext"
+        style="padding:12px 25px; font-size:22px; border:none; border-radius:10px; background:#ff4081; color:white;">
+        Next ➜
+    </button>
+</div>
+<div id="theEndPage" 
+     style="display:none; width:100vw; height:100vh; background:black; color:white; 
+     display:flex; flex-direction:column; justify-content:center; align-items:center;">
+    
+    <img src="lastpicforthis.jpeg" 
+         style="width:90vw; height:70vh; object-fit:cover; border-radius:20px; margin-bottom:20px;">
+
+    <h1 id="theEndText" style="font-size:40px; letter-spacing:4px;"></h1>
+
+    <audio id="theEndSong">
+        <source src="C:\Users\NIDHI\OneDrive\Desktop\shalini\s2song(dosti).mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+<h1 id="finalText" style="
+    font-size:50px;
+    font-weight:700;
+    margin:0;
+    padding:20px;
+    opacity:0;
+    color:white !important; 
+    z-index:99999999;
+    transition: opacity 1.5s ease-in-out;
+">
+    THANK YOU<br>FOR THIS FRIENDSHIP 💖
+</h1>
+<div id="finalPage" style="
+    display:none;
+    width:100vw;
+    height:100vh;
+    background:black !important;
+    color:white !important;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:999999;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    flex-direction:column;
+    pointer-events:auto;
+">
+
+
+
+
+
+  
+
+  
+
+  <script>
+    // Confetti animation
+    const confettiContainer = document.getElementById('confetti');
+    function createConfetti() {
+      const span = document.createElement('span');
+      const size = Math.random() * 10 + 5 + 'px';
+      span.style.width = size;
+      span.style.height = size;
+      span.style.left = Math.random() * 100 + '%';
+      span.style.background = `hsl(${Math.random() * 360}, 80%, 70%)`;
+      span.style.animationDuration = 2 + Math.random() * 3 + 's';
+      confettiContainer.appendChild(span);
+      setTimeout(() => span.remove(), 5000);
+    }
+    setInterval(createConfetti, 100);
+
+    // Continue button action
+    document.getElementById('continueBtn').addEventListener('click', () => {
+      document.getElementById('section1').style.opacity = '0';
+      setTimeout(() => {
+        document.getElementById('section1').style.display = 'none';
+        document.getElementById('section2').classList.add('active');
+      }, 1000);
+    });
+    
+    // Reaction buttons lead to final note
+document.querySelectorAll('.reaction-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+   
+    // STOP BIRTHDAY SONG HERE
+    const birthday = document.getElementById("music");
+    birthday.pause();
+    birthday.currentTime = 0;   // optional: fully reset
+    
+    // Play Jeena Jeena
+    const jeena = document.getElementById('jeenaJeena');
+    jeena.volume = 0.8;
+    jeena.play();
+
+    // Show final section
+    document.getElementById('section2').style.opacity = '0';
+    setTimeout(() => {
+      document.getElementById('section2').style.display = 'none';
+      document.getElementById('section3').style.display = 'flex';
+    }, 1000);
+  });
+});
+
+ 
+
+  // Hide section3
+  const sec3 = document.getElementById("section3");
+  if (sec3) sec3.style.display = "none";
+
+
+// Background slideshow
+const slides = document.querySelectorAll('.bg-slideshow img');
+let current = 0;
+setInterval(() => {
+  slides[current].classList.remove('active');
+  current = (current + 1) % slides.length;
+  slides[current].classList.add('active');
+}, 2000); // changes every 0.8 seconds (adjust to 6000 for 6s)
+function startTypingBG() {
+  const container = document.querySelector(".typing-bg");
+  let ypos = 0;
+
+  setInterval(() => {
+    const line = document.createElement("span");
+    line.textContent = "H A P P Y  B I R T H D A Y  S H A L I N I !!! 💖🎉";
+    line.style.top = ypos + "px";
+
+    container.appendChild(line);
+
+    ypos += 80; // next line gap
+
+    // If screen fills, start from top again
+    if (ypos > window.innerHeight) ypos = 1;
+
+  }, 500); // speed (0.5 sec)
+}
+
+startTypingBG();
+// Continue button action
+document.getElementById('continueBtn').addEventListener('click', () => {
+
+  // MUSIC FIX
+  const music = document.getElementById("music");
+  music.play().catch((e)=>{});
+
+  document.getElementById('section1').style.opacity = '0';
+  setTimeout(() => {
+    document.getElementById('section1').style.display = 'none';
+    document.getElementById('section2').classList.add('active');
+    showWishes();
+  }, 1000);
+});
+window.addEventListener("load", () => {
+  const music = document.getElementById("music");
+  setTimeout(() => {
+    music.play().catch(()=>{});
+  }, 300);
+
+    const messages = [
+        "💙Happy birthday person of my life to most favourite 🌹🫂I don't know where to start but I have a lot 😉to say to you today is your birthday and ✨is the best day for you 💥to relax and enjoy...... 🫶 the best things in your life day I wanna 🥹 thank you for being in my life 🫂this thanks for your love and support 💝l' ve always waited for this day because I wanted to make you feel 💫special and try to make you more you more happiest 🎂you're the best I've in my life more good life to my best best friend the one i can🎄 tell you my soul too who can relate to me like no one other who i can laugh with no extent promise💟 to always stick by your side through good and💌 bad .........💕💞I LOVE YOU FOREVER ♾️💝 ..............                                 ~FROM :- ADITYA CHOUDHARY",
+        "✨ Wishing you a very very happpyyyy birthday....so basically aapke birthday pr me yahi kehna chahungi ki aap apne jivan me bahut tarkki prapt kre or jld se jld ek achi doctor bn jaaye...🫂💝ab ye to hui wishes,... abhi tere birthday pr me tereko thanks bolna chahungi ki as a bdi bhn meri life me aai .. abhi wo alg baat h ki tu lgti nhi h...but hn teri sb baat mere liye maayne rkhti h... tu unmese ek h jinki wjh se me abhi stage pr jaane se ni drti mtlb jiss wjh se mere me changes aaye h na wo reason tu hi h ... and I'm really thankful for this..💟♾️because of you jo school moments the wo  bhut khaas bn jate the ... kyuki unhe tu khaas bnati h... or sch bolu to meri yadash itni achi nhi h but yaha pr mujhe bhut se moments yaad aate h kyuki wo sb special rahe h.... infact jb bhi dosto ki baat aati h to tum sbki yaad ajaati h..✨🫂..chl chl enjoy kr bhut mje kr.. love you a lot.. or jld hi milenge..🫂...once again happy birthday (Dr.SHALINI)🎂💌💞...........       ~FROM :- NIDHI PEGWAL",
+        "🌼 Happiessttt Biiirrthdayyy to my besttt Buddy...…...👥💞 I just wanna let you know that you mean so much to meeehh❤️‍🩹 😙 you are not only justt my friend you're a my good homieegurll, cupcake, sunshine, cookie, champ. supporter, sister, dolly, sweetgums, and moree over...💗🫶🏻💋I feel grateful to have uh in my life...🫀🫂 May thiss birthday brings you lots pf loveee & sucess😘👩🏻‍🔬🐥☘️ .. I wish you all the happiness of world....!!! Loveeeeeeeeee Youuuuuuuuu Sooo Muchhh my gem...💎🌼I Knoww very well that the words are never describes my emotions & my feeling for uhh..😌🌻🪐 may gos always bless youu😇🫂 A bond behind you nd mee will comee to longg time..♾️♾️♾️♾️♾️♾️♾️♾️♾️♾️🌍✨🎀💌💌 Cheers to you on your special day💋 Thankyou so muchhh for everything......….🙈👥  Stay happy and healthy 🤞🏻❤  Every year is a reminder of how lucky I am to have you in my life..🥹🙌🏻💋Wishing you the best in life today and always.🫰🏻🤞🏻🤞🏻🤞🏻🤞🏻🤞🏻🤞🏻🫀👥😇I’m blessed to have someone as special as you in my life ✨  I hope all your wishes are fulfilled 🫶💫It's your special day get out there and celebrate 😉💞🙏🏻 I hope your celebration gives you many happy memories 🤠🌍 AND THE BESTESTTT BIRTHDAYYY...🥳🦄🌸  ~~FROM:-PARI AGGARWAL",
+        "🤍 A bestest and happiest birthday to mine cutie desi barbie....✨🎀😚My alltime vibe matcher....You are my only ldki dost ❌ but you are my only lkdi dost bby....✅🫀🌷May God bless you with lots of happiness, success and love my dear...🪄🪬❤️😘  ~FROM:- ADITI CHOUDHARY,<<3",
+        "💫 Happy Birthday Behan🫂❤️. I wish you achieve everything what you want in your life 💖 and i hope God gives you a every little reason to smile 😊 and wishing a lots of love, success and happiness ✨.I hope our bond remain same 🫶and I feel really bless to have uhh in my life ✨and some time i feel jealous because I don't want to share uuhh with anyone 😂and I really want to see uh as a doctor 🌸🫶and lot's of love from your brother 🫂  ~~FROM:-VANSH CHOUDHARY",
+        "now you can select the option..."
+    ];
+
+    const msgBox = document.getElementById("msgBox");
+
+    let index = 0;
+
+    function showMessage() {
+        msgBox.textContent = messages[index];
+        index++;
+
+        if (index < messages.length) {
+            setTimeout(showMessage, 35000); // 2 minutes
+        }
+    }
+
+    showMessage();
+    document.getElementById("videoBtn").addEventListener("click", () => {})
+
+    // Hide section 3 (slideshow page)
+    document.getElementById("section3").style.display = "none";
+
+    // 
+
+  
+  
+  });
+
+
+  // Stop music
+  const music = document.getElementById("music");
+  const jeena = document.getElementById("jeenaJeena");
+  if (music) { music.pause(); music.currentTime = 0; }
+  if (jeena) { jeena.pause(); jeena.currentTime = 0; }
+
+  // Hide previous last page
+  document.getElementById("section3").style.display = "none";
+
+  // 
+document.getElementById("openFinal").addEventListener("click", () => {
+
+  // Hide previous page
+  document.getElementById("section3").style.display = "none";
+
+  // Show final slideshow page
+  document.getElementById("specialSlideshow").style.display = "block";
+
+  let slides = document.querySelectorAll("#specialSlideshow .slide");
+  let i = 0;
+
+  function showSlide() {
+
+    slides.forEach(s => {
+      s.classList.remove("active");
+
+      if (s.tagName === "VIDEO") {
+        s.pause();
+        s.currentTime = 0;
+      }
+    });
+
+    let current = slides[i];
+    current.classList.add("active");
+
+    if (current.tagName === "VIDEO") {
+      current.play();
+
+      setTimeout(nextSlide, (current.duration * 1000) + 800);
+
+    } else {
+      setTimeout(nextSlide, 3000);
+    }
+  }
+
+  function nextSlide() {
+    i = (i + 1) % slides.length;
+    showSlide();
+  }
+
+  showSlide();
+});
+document.getElementById("openFinal").addEventListener("click", () => {
+    // Background typing text hide karo
+    const typingBG = document.querySelector(".typing-bg");
+    if (typingBG) typingBG.style.display = "none";
+
+    // Pehla gaana (JeenaJeena) stop karo
+    const prevSong = document.getElementById("jeenaJeena");
+    if (prevSong) {
+        prevSong.pause();
+        prevSong.currentTime = 0;
+    }
+
+    // Naya gaana play karo
+    const newSong = document.getElementById("finalMusic"); // last page ka naya gaana
+    if (newSong) {
+        newSong.volume = 0.8;
+        newSong.play().catch(() => {});
+    }
+    
+
+
+    
+});
+
+
+window.onload = function () {
+
+    const endButton = document.getElementById("endBtn");
+    const lastSlide = document.getElementById("specialSlideshow");
+    const finalPage = document.getElementById("finalPage");
+
+    if (endButton) {
+        endButton.addEventListener("click", () => {
+
+            // ⭐ 1. Hide last slideshow
+            if (lastSlide) lastSlide.style.display = "none";
+
+            // ⭐ 2. Stop ALL audio on page
+            document.querySelectorAll("audio, video").forEach(media => {
+                media.pause();
+                try { media.currentTime = 0; } catch(e){}
+            });
+
+            // ⭐ 3. Stop typing background
+            const typingBG = document.querySelector(".typing-bg");
+            if (typingBG) typingBG.style.display = "none";
+
+            // ⭐ 4. Show final page
+            finalPage.style.display = "flex";
+
+            console.log("FINAL PAGE OPENED SUCCESSFULLY ✔");
+        });
+        const prevSong = document.getElementById("specialslidshow");
+    if (prevSong) {
+        prevSong.pause();
+        prevSong.currentTime = 0;
+    }
+    }
+};
+
+
+
+
+
+  </script>
+</body>
+</html>

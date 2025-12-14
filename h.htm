@@ -1,0 +1,67 @@
+document.addEventListener("DOMContentLoaded", () => {
+document.getElementById("openFinal").addEventListener("click", () => {
+    // Background typing text hide karo
+    const typingBG = document.querySelector(".typing-bg");
+    if (typingBG) typingBG.style.display = "none";
+
+    // Pehla gaana (JeenaJeena) stop karo
+    const prevSong = document.getElementById("jeenaJeena");
+    if (prevSong) {
+        prevSong.pause();
+        prevSong.currentTime = 0;
+    }
+    // After slideshow interval defined
+let finalSlideShown = false;
+
+const checkLastSlide = setInterval(() => {
+    if (!finalSlideShown && currentIndex === slides.length - 1) {
+        finalSlideShown = true;
+
+        // Last slide is currently active. Wait until 3.5 sec then show message
+        setTimeout(() => {
+            document.getElementById("nextMessageBox").style.display = "block";
+        }, 3500);
+    }
+}, 500);
+
+document.getElementById("goNext").addEventListener("click", () => {
+
+    // Hide slideshow
+    document.getElementById("finalSlideshow").style.display = "none";
+    document.getElementById("nextMessageBox").style.display = "none";
+
+    // Show The END page
+    document.getElementById("theEndPage").style.display = "flex";
+
+    // Stop old music
+    const newSong = document.getElementById("finalMusic");
+    if (newSong) { newSong.pause(); newSong.currentTime = 0; }
+
+    // Play final song
+    document.getElementById("theEndSong").play();
+
+    // Start typing effect
+    typeTheEnd();
+});
+function typeTheEnd() {
+    const text = "T  H  E   E  N  D";
+    let index = 0;
+    const speed = 150;
+
+    function type() {
+        if (index < text.length) {
+            document.getElementById("theEndText").textContent += text.charAt(index);
+            index++;
+            setTimeout(type, speed);
+        }
+    }
+    type();
+}
+document.addEventListener("DOMContentLoaded", () => {
+  const endPage = document.getElementById("theEndPage");
+  if (endPage) {
+    endPage.style.display = "none";
+    endPage.style.opacity = "0";
+    endPage.style.visibility = "hidden";
+  }
+});
